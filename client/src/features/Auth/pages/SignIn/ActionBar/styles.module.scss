@@ -5,3 +5,12 @@
     @include auth.actionBarContainer;
   }
 }
+
+.actionBarContainer > a + a::before {
+  content: "";
+  display: inline-block;
+  height: 12px;
+  margin-inline-end: 12px;
+  border-inline-start: 1px solid currentColor;
+  vertical-align: -1px;
+}

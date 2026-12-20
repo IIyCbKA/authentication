@@ -1,11 +1,12 @@
 @layer base {
   .linkToRoot {
-    text-decoration: none;
+    text-decoration: var(--link-decoration);
+    text-underline-offset: 3px;
     cursor: pointer;
     outline: none;
-    color: var(--main-color);
-    font: var(--text-regular-medium);
-    transition: 0.18s all ease-in-out;
+    color: var(--link-color);
+    font: var(--link-font);
+    transition: color 180ms ease;
 
     svg {
       width: 100%;
@@ -13,7 +14,14 @@
     }
 
     &:hover {
-      color: var(--main-variant-color);
+      color: var(--text-color);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 3px;
+      border-radius: var(--border-radius-small);
     }
   }
 }

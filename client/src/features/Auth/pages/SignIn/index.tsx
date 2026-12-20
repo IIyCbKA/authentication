@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./styles.module.scss";
 import {
+  DESCRIPTION_TEXT,
   LOGIN_PLACEHOLDER,
   PASSWORD_PLACEHOLDER,
   SIGN_IN_BTN_TEXT,
@@ -84,7 +85,10 @@ export default function SignIn(): React.ReactElement {
 
   return (
     <div className={styles.rootContainer}>
-      <Typography variant={"h1"}>{TITLE_SCREEN}</Typography>
+      <div className={styles.heading}>
+        <Typography variant={"h1"}>{TITLE_SCREEN}</Typography>
+        <p>{DESCRIPTION_TEXT}</p>
+      </div>
       <form className={styles.formContainer} onSubmit={onSubmit} noValidate>
         <Input
           fullWidth
@@ -93,6 +97,7 @@ export default function SignIn(): React.ReactElement {
           autoComplete={"username"}
           value={identifier}
           onChange={onLoginChange}
+          aria-label={LOGIN_PLACEHOLDER}
           placeholder={LOGIN_PLACEHOLDER}
           error={Boolean(errors.identifier)}
           helperText={errors.identifier}
@@ -105,6 +110,7 @@ export default function SignIn(): React.ReactElement {
           autoComplete={"current-password"}
           value={password}
           onChange={onPasswordChange}
+          aria-label={PASSWORD_PLACEHOLDER}
           placeholder={PASSWORD_PLACEHOLDER}
           error={Boolean(errors.password)}
           helperText={errors.password}

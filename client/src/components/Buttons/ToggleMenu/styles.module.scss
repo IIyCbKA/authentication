@@ -1,42 +1,52 @@
 @layer base {
   .toggleMenuWrapper {
-    display: flex;
     position: relative;
-    width: 24px;
-    height: 18px;
+    width: 44px;
+    height: 44px;
     border: none;
+    border-radius: var(--border-radius-large);
     padding: 0;
     background: transparent;
     cursor: pointer;
     color: inherit;
+    transition: background-color 180ms ease;
+
+    &:hover {
+      background-color: var(--surface-hover-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 3px;
+    }
 
     &.open {
       .firstLine {
-        rotate: 45deg;
+        transform: rotate(45deg);
       }
 
       .secondLine {
+        transform: scaleX(0);
         opacity: 0;
       }
 
       .thirdLine {
-        rotate: -45deg;
-      }
-
-      .rootLine {
-        top: calc(50% - 1px);
+        transform: rotate(-45deg);
       }
     }
   }
 
   .rootLine {
     position: absolute;
-    left: 0;
+    top: 21px;
+    left: 12px;
     height: 2px;
-    width: 100%;
-    transition: 0.25s;
-    border-radius: 100px;
+    width: 20px;
+    border-radius: var(--border-radius-pill);
     background: currentColor;
+    transition:
+      transform 300ms var(--ease-quiet),
+      opacity 180ms ease;
   }
 
   .overlay {
@@ -44,14 +54,14 @@
   }
 
   .firstLine {
-    top: 0;
+    transform: translateY(-6px);
   }
 
   .secondLine {
-    top: calc(50% - 1px);
+    transform: scaleX(1);
   }
 
   .thirdLine {
-    bottom: 0;
+    transform: translateY(6px);
   }
 }

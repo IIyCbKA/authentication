@@ -2,16 +2,22 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 import styles from "./styles.module.scss";
 import { PATHS } from "@/routes/paths";
-import { Logotype } from "@/assets/icons";
-import { LinkTo } from "@/components";
+import { BrandLogo, LinkTo } from "@/components";
+import { BRAND_NAME } from "@/shared/config/constants";
 
 export default function AuthLayout(): React.ReactElement {
   return (
     <div className={styles.authContentWrap}>
-      <LinkTo className={styles.logo} to={PATHS.SIGN_IN}>
-        <Logotype />
+      <LinkTo
+        className={styles.logo}
+        to={PATHS.SIGN_IN}
+        aria-label={BRAND_NAME}
+      >
+        <BrandLogo />
       </LinkTo>
-      <Outlet />
+      <div className={styles.content}>
+        <Outlet />
+      </div>
     </div>
   );
 }

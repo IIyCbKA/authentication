@@ -13,3 +13,5 @@ export { default as NotificationStack } from "./NotificationStack";
 export { default as CircularProgress } from "./Progress/CircularProgress";
 export { default as LinearProgress } from "./Progress/LinearProgress";
 export { default as Typography } from "./Typography";
+export { default as Avatar } from "./Avatar";
+export { default as BrandLogo } from "./BrandLogo";

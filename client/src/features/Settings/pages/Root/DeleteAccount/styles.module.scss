@@ -1,0 +1,52 @@
+@use "@/shared/styles/breakpoints" as breakpoints;
+
+.icon {
+  color: var(--danger-color);
+  background-color: color-mix(in srgb, var(--danger-color) 10%, transparent);
+}
+
+.deleteButton {
+  color: var(--danger-color);
+  border-color: color-mix(in srgb, var(--danger-color) 55%, transparent);
+
+  &:is(:hover, :active) {
+    background-color: color-mix(in srgb, var(--danger-color) 10%, transparent);
+    border-color: currentColor;
+  }
+}
+
+.title {
+  margin-bottom: 12px;
+  font: var(--title-small);
+}
+
+.description {
+  color: var(--text-secondary-color);
+  font: var(--text-regular-medium);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+
+  @media (max-width: breakpoints.$compact) {
+    flex-direction: column;
+  }
+}
+
+.confirmButton {
+  color: var(--background-color);
+  background-color: var(--danger-color);
+
+  &:is(:hover, :active) {
+    background-color: color-mix(
+      in srgb,
+      var(--danger-color) 85%,
+      var(--text-color)
+    );
+  }
+}

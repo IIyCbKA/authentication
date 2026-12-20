@@ -19,5 +19,6 @@ icon        - button image
 
 export type ButtonElement = ButtonHTMLAttributes<HTMLButtonElement> & {
   provider: Provider;
+  label: string;
   icon: IconComponent;
 };

@@ -1,12 +1,16 @@
 @layer overrides {
   .buttonContainer {
-    flex: 1;
-    color: var(--text-color);
+    color: var(--text-secondary-color);
+
+    &:hover {
+      color: var(--text-color);
+    }
   }
 }
 
 .buttonsBlockContainer {
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 12px;
   width: 100%;
 }

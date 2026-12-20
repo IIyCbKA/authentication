@@ -1,14 +1,18 @@
 import { DEVICE_ID_KEY } from "./constants";
 import type { DeviceInfo } from "./types";
 
-export const getOrCreateDeviceID: () => string = (): string => {
-  let id: string | null = localStorage.getItem(DEVICE_ID_KEY);
-  if (id === null) {
-    id = crypto.randomUUID();
-    localStorage.setItem(DEVICE_ID_KEY, id);
-  }
+export const getOrCreateDeviceID = (): string | undefined => {
+  try {
+    const stored = localStorage.getItem(DEVICE_ID_KEY);
+    if (stored) return stored;
 
-  return id;
+    const id = crypto.randomUUID();
+    localStorage.setItem(DEVICE_ID_KEY, id);
+    return id;
+  } catch {
+    // Device metadata is optional when the browser blocks persistent storage
+    return undefined;
+  }
 };
 
 export const formatScreen: () => string | null = (): string | null => {
@@ -19,9 +23,12 @@ export const formatScreen: () => string | null = (): string | null => {
   return `${Math.trunc(w)}x${Math.trunc(h)}`;
 };
 
-export const collectDeviceInfo: () => DeviceInfo = (): DeviceInfo => {
+export const collectDeviceInfo = (): DeviceInfo | undefined => {
+  const deviceID = getOrCreateDeviceID();
+  if (!deviceID) return undefined;
+
   return {
-    deviceID: getOrCreateDeviceID(),
+    deviceID,
     userAgent: navigator.userAgent ?? null,
     language: navigator.language ?? null,
     screen: formatScreen(),

@@ -1,6 +1,11 @@
 import React from "react";
 import styles from "./styles.module.scss";
-import { INPUT_ELEMENTS, SIGN_UP_BUTTON_TEXT, TITLE_SCREEN } from "./constants";
+import {
+  DESCRIPTION_TEXT,
+  INPUT_ELEMENTS,
+  SIGN_UP_BUTTON_TEXT,
+  TITLE_SCREEN,
+} from "./constants";
 import { EMPTY_STRING } from "@/shared/config/constants";
 import ActionBar from "./ActionBar";
 import SignInWith from "@/features/Auth/shared/SignInWith";
@@ -100,12 +105,16 @@ export default function SignUp(): React.ReactElement {
 
   return (
     <div className={styles.rootContainer}>
-      <Typography>{TITLE_SCREEN}</Typography>
+      <div className={styles.heading}>
+        <Typography>{TITLE_SCREEN}</Typography>
+        <p>{DESCRIPTION_TEXT}</p>
+      </div>
       <form className={styles.formContainer} onSubmit={onSubmit} noValidate>
         <Input
           fullWidth
           ref={usernameRef}
           autoComplete={"username"}
+          aria-label={INPUT_ELEMENTS.username.placeholder}
           placeholder={INPUT_ELEMENTS.username.placeholder}
           name={INPUT_ELEMENTS.username.name}
           value={form.username}
@@ -118,6 +127,7 @@ export default function SignUp(): React.ReactElement {
           ref={passwordRef}
           autoComplete={"new-password"}
           type={showPassword ? "text" : "password"}
+          aria-label={INPUT_ELEMENTS.password.placeholder}
           placeholder={INPUT_ELEMENTS.password.placeholder}
           name={INPUT_ELEMENTS.password.name}
           value={form.password}
@@ -136,6 +146,7 @@ export default function SignUp(): React.ReactElement {
           ref={passwordConfirmationRef}
           autoComplete={"new-password"}
           type={showPasswordConfirmation ? "text" : "password"}
+          aria-label={INPUT_ELEMENTS.passwordConfirmation.placeholder}
           placeholder={INPUT_ELEMENTS.passwordConfirmation.placeholder}
           name={INPUT_ELEMENTS.passwordConfirmation.name}
           value={form.passwordConfirmation}
@@ -154,6 +165,7 @@ export default function SignUp(): React.ReactElement {
           ref={emailRef}
           autoComplete={"email"}
           type={"email"}
+          aria-label={INPUT_ELEMENTS.email.placeholder}
           placeholder={INPUT_ELEMENTS.email.placeholder}
           name={INPUT_ELEMENTS.email.name}
           value={form.email}

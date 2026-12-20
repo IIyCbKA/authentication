@@ -1,0 +1,121 @@
+@use "@/shared/styles/mixins" as mixins;
+
+.account {
+  position: relative;
+  margin-top: auto;
+  padding: 12px var(--sidebar-padding) max(12px, env(safe-area-inset-bottom));
+  transition: padding-inline var(--sidebar-motion);
+}
+
+.trigger {
+  width: 100%;
+  height: var(--sidebar-control-size);
+  justify-content: flex-start;
+  padding: 8px 10px;
+  gap: 9px;
+  border-radius: var(--border-radius-large);
+  background-color: transparent;
+  text-align: left;
+  transition:
+    padding-inline var(--sidebar-motion),
+    gap var(--sidebar-motion),
+    background-color 180ms ease;
+
+  &:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background-color: var(--surface-hover-color);
+
+    .triggerAvatar {
+      background-color: var(--surface-color);
+    }
+  }
+
+  .triggerAvatar {
+    transition: background-color 180ms ease;
+  }
+
+  .name {
+    transition: opacity 160ms var(--ease-quiet);
+  }
+
+  &.collapsed {
+    padding-inline: 8px;
+    gap: 0;
+
+    .name {
+      opacity: 0;
+    }
+  }
+}
+
+.name,
+.email {
+  @include mixins.truncateText;
+}
+
+.name {
+  font: var(--text-semibold-medium);
+  font-weight: 650;
+}
+
+.email {
+  color: var(--text-secondary-color);
+  font: var(--text-regular-small);
+}
+
+.menu {
+  --dropdown-offset: 6px;
+  --dropdown-easing: var(--ease-quiet);
+
+  inset-inline-start: var(--sidebar-padding);
+  bottom: calc(100% - 4px);
+  width: 264px;
+  min-width: 0;
+  max-width: calc(100vw - 64px);
+  max-height: calc(100dvh - 88px - env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  padding: 8px;
+  margin: 0;
+  border-radius: var(--border-radius-panel);
+  background-color: var(--surface-color);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  min-height: 56px;
+
+  @media (max-height: 280px) {
+    &,
+    & + .separator {
+      display: none;
+    }
+  }
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.separator {
+  margin: 6px 4px;
+}
+
+.item {
+  justify-content: flex-start;
+  padding-inline: 12px;
+  border-radius: var(--border-radius-medium);
+
+  svg {
+    color: var(--text-secondary-color);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+    background-color: var(--surface-hover-color);
+  }
+}

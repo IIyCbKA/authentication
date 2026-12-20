@@ -9,3 +9,7 @@
     @include auth.formContainer;
   }
 }
+
+.heading {
+  @include auth.heading;
+}

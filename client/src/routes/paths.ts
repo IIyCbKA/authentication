@@ -11,7 +11,7 @@ export const PATHS = {
 
   DASHBOARD: "/dashboard",
 
-  ACCOUNT: "/account",
+  SETTINGS: "/settings",
 
   OTHER_PATHS: "*",
 };

@@ -2,17 +2,32 @@
   --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-theme: 600ms;
 
-  --auth-verified-header-height: 64px;
-  --max-content-width: 1200px;
   --border-radius-small: 4px;
   --border-radius-medium: 8px;
   --border-radius-large: 12px;
+  --border-radius-panel: 16px;
+  --border-radius-pill: 9999px;
+
+  --control-height: 44px;
+  --control-padding-inline: 16px;
+  --control-radius: var(--border-radius-pill);
+  --control-icon-size: 20px;
+  --control-spinner-size: 16px;
+  --control-adornment-size: 32px;
+  --control-gap: 12px;
+  --input-font: 400 14px/20px var(--font-family);
+  --button-font: 500 14px/20px var(--font-family);
+  --link-font: var(--text-regular-medium);
+  --link-color: var(--text-color);
+  --link-decoration: none;
+  --brand-logo-width: 72px;
+  --brand-logo-height: 32px;
   --notification-zIndex: 9999;
   --overlay-layer-zIndex: 10000;
   --overlay-elem-zIndex: 10001;
   --overlay-loader-layer-zIndex: 20000;
 
-  --font-family: "Roboto", sans-serif;
+  --font-family: "Inter", Helvetica, Arial, sans-serif;
   --title: 700 24px/40px var(--font-family);
   --title-medium: 700 24px/32px var(--font-family);
   --title-small: 700 18px/24px var(--font-family);

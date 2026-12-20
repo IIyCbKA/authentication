@@ -1,22 +1,31 @@
 @layer base {
   .rootButton {
     position: relative;
-    height: 40px;
+    height: var(--control-height);
     outline: none;
     cursor: pointer;
-    transition: 0.18s all ease-in-out;
-    border-radius: var(--border-radius-large);
-    font: var(--text-semibold-medium);
-    padding: 0 12px;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
+    border-radius: var(--control-radius);
+    font: var(--button-font);
+    padding: 0 var(--control-padding-inline);
+    flex-shrink: 0;
     user-select: none;
     text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
 
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 2px;
+    }
+
     &:disabled {
       cursor: not-allowed;
-      color: var(--grey-color-75);
+      color: var(--text-disabled-color);
     }
 
     &.loading {
@@ -28,42 +37,36 @@
     }
   }
 
-  .buttonWithAdornment {
-    padding: 8px;
-  }
-
   .fullWidth {
     width: 100%;
   }
 
   .containedButton {
     border: 0;
-    background-color: var(--main-color);
-    color: var(--on-main-color);
-    border: none;
-    transition: 0.2s ease all;
+    background-color: var(--action-color);
+    color: var(--on-action-color);
 
     &:hover {
-      background-color: var(--main-variant-color);
+      background-color: var(--action-hover-color);
     }
 
     &:active {
-      background-color: var(--main-variant-color);
+      background-color: var(--action-hover-color);
     }
 
     &:disabled {
-      background-color: var(--grey-color-10);
+      background-color: var(--surface-hover-color);
     }
   }
 
   .textButton {
     border: 0;
     background-color: transparent;
-    color: var(--main-color);
+    color: var(--text-color);
 
     &:hover,
     &:active {
-      background-color: color-mix(in srgb, currentColor 8%, transparent);
+      background-color: var(--surface-hover-color);
     }
 
     &:disabled {
@@ -72,22 +75,27 @@
   }
 
   .outlinedButton {
-    border: 1px solid var(--line-color);
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--control-border-color);
+
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+    }
     background-color: transparent;
-    color: var(--main-color);
+    color: var(--text-color);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--main-color) 8%, transparent);
-      border-color: var(--main-color);
+      background-color: var(--surface-hover-color);
+      box-shadow: inset 0 0 0 1px var(--control-hover-color);
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--main-color) 8%, transparent);
-      border-color: var(--main-color);
+      background-color: var(--surface-hover-color);
+      box-shadow: inset 0 0 0 1px var(--control-hover-color);
     }
 
     &:disabled {
-      border-color: var(--line-color);
+      box-shadow: inset 0 0 0 1px var(--border-color);
       background-color: transparent;
     }
   }
@@ -96,15 +104,15 @@
     height: auto;
     padding: 0;
     background-color: transparent;
-    color: var(--main-color);
+    color: var(--text-color);
 
     &:hover,
     &:active {
-      color: var(--main-variant-color);
+      color: var(--text-secondary-color);
     }
 
     &:disabled {
-      color: var(--grey-color-75);
+      color: var(--text-disabled-color);
     }
   }
 
@@ -113,7 +121,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 24px;
+    font-size: var(--control-icon-size);
     transition: inherit;
 
     svg {
@@ -124,11 +132,11 @@
   }
 
   .startAdornment {
-    margin-right: 12px;
+    margin-inline-end: var(--control-gap);
   }
 
   .endAdornment {
-    margin-left: 12px;
+    margin-inline-start: var(--control-gap);
   }
 
   .loadingWrap {
@@ -137,10 +145,11 @@
     align-items: center;
     justify-content: center;
     inset: 0;
-    color: var(--grey-color-75);
+    color: var(--text-secondary-color);
 
     .spinner {
-      height: 60%;
+      width: var(--control-spinner-size);
+      height: var(--control-spinner-size);
     }
   }
 }

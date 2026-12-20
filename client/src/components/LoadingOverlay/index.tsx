@@ -3,6 +3,7 @@ import CircularProgress from "@/components/Progress/CircularProgress";
 import { LoadingOverlayProps } from "./interface";
 import styles from "./styles.module.scss";
 import clsx from "clsx";
+import { LOADING_LABEL } from "./constants";
 
 function LoadingOverlayInner(
   { overlayType = "fullpage", className, ...other }: LoadingOverlayProps,
@@ -14,7 +15,13 @@ function LoadingOverlayInner(
   });
 
   return (
-    <div ref={ref} {...other} className={overlayStyles}>
+    <div
+      ref={ref}
+      role="status"
+      aria-label={LOADING_LABEL}
+      {...other}
+      className={overlayStyles}
+    >
       <CircularProgress />
     </div>
   );

@@ -1,13 +1,23 @@
 .signInWithContainer {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .titleRoot {
-  margin-bottom: 16px;
-  font: var(--text-regular-small);
-  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  font: 600 11px/16.5px var(--font-family);
+  letter-spacing: 0.12em;
+  color: var(--text-secondary-color);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+  }
 }

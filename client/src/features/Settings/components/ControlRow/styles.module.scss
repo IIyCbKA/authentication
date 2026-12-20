@@ -1,0 +1,92 @@
+@use "@/shared/styles/breakpoints" as breakpoints;
+
+@layer overrides {
+  .button {
+    color: var(--text-color);
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-pill);
+    padding: 0 20px;
+    flex-shrink: 0;
+    margin-left: 16px;
+
+    &:hover,
+    &:active {
+      background-color: var(--surface-hover-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: breakpoints.$compact) {
+      margin-top: 16px;
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+}
+
+@layer base {
+  .rootControlRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+
+    @media (max-width: breakpoints.$mobile) {
+      padding: 20px;
+    }
+
+    @media (max-width: breakpoints.$compact) {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  .descriptionWrap {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .descriptionText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .title {
+    font: var(--text-semibold-large);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-color);
+    margin-bottom: 4px;
+  }
+
+  .info {
+    overflow-wrap: anywhere;
+    font: var(--text-regular-medium);
+    color: var(--text-secondary-color);
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 16px;
+    border-radius: var(--border-radius-medium);
+    background-color: var(--surface-hover-color);
+    color: var(--text-secondary-color);
+    flex-shrink: 0;
+
+    svg {
+      height: 1em;
+      width: 1em;
+    }
+  }
+}

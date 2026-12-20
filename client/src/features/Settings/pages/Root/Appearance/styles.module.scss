@@ -1,0 +1,172 @@
+@use "sass:list";
+@use "sass:map";
+@use "@/shared/styles/colors" as colors;
+@use "@/shared/styles/breakpoints" as breakpoints;
+
+.appearance {
+  min-width: 0;
+}
+
+.description {
+  margin-top: -8px;
+  margin-bottom: 20px;
+  font: var(--text-regular-medium);
+  color: var(--text-secondary-color);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: breakpoints.$mobile) {
+    gap: 8px;
+  }
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+
+  &:checked + .card {
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 1px var(--text-color);
+
+    .indicator {
+      border: 4px solid var(--text-color);
+    }
+  }
+
+  &:focus-visible + .card {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 4px;
+  }
+}
+
+.card {
+  display: block;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-panel);
+  background: var(--surface-color);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    border-color: var(--control-border-color);
+  }
+}
+
+.preview {
+  // Fixed swatches describe each choice independently of the active theme.
+  @each $role in (background-color, surface-color, border-color, text-color) {
+    $variants: map.get(colors.$palette, $role);
+    --preview-#{$role}: #{list.nth($variants, 2)};
+    --preview-#{$role}-dark: #{list.nth($variants, 1)};
+  }
+
+  &[data-theme="dark"] {
+    @each $role in (background-color, surface-color, border-color, text-color) {
+      --preview-#{$role}: var(--preview-#{$role}-dark);
+    }
+  }
+
+  &[data-theme="system"] {
+    @each $role in (background-color, surface-color, border-color, text-color) {
+      --preview-#{$role}: linear-gradient(
+        90deg,
+        #{list.nth(map.get(colors.$palette, $role), 2)} 50%,
+        var(--preview-#{$role}-dark) 50%
+      );
+    }
+  }
+
+  display: flex;
+  align-items: flex-end;
+  height: 112px;
+  padding: 16px 16px 0;
+  overflow: hidden;
+  border-radius: var(--border-radius-medium);
+  background: var(--preview-background-color);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+
+  @media (max-width: breakpoints.$mobile) {
+    height: 80px;
+    padding: 12px 8px 0;
+  }
+}
+
+.previewWindow {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
+  overflow: hidden;
+  background: var(--preview-surface-color);
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.previewSidebar {
+  width: 25%;
+  background: var(--preview-border-color);
+}
+
+.previewContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px;
+
+  > span {
+    height: 4px;
+    border-radius: var(--border-radius-pill);
+    background: var(--preview-text-color);
+    opacity: 0.25;
+
+    &:first-child {
+      width: 60%;
+      opacity: 0.7;
+    }
+    &:last-child {
+      width: 80%;
+    }
+  }
+
+  @media (max-width: breakpoints.$mobile) {
+    padding: 12px 8px;
+    gap: 6px;
+  }
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 4px;
+  font: var(--text-semibold-medium);
+  color: var(--text-color);
+
+  @media (max-width: breakpoints.$compact) {
+    padding-inline: 0;
+    font: var(--text-semibold-small);
+  }
+}
+
+.indicator {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1px solid var(--control-border-color);
+  border-radius: 50%;
+}

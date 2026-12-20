@@ -1,0 +1,228 @@
+@use "@/shared/styles/breakpoints" as breakpoints;
+
+:export {
+  mobileWidth: breakpoints.$sidebar;
+}
+
+$sidebar-width: 300px;
+$control-size: 48px;
+$motion: 320ms var(--ease-quiet);
+
+.sidebar {
+  --sidebar-padding: 18px;
+  --sidebar-motion: #{$motion};
+  --sidebar-control-size: #{$control-size};
+
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: $sidebar-width;
+  height: 100dvh;
+  padding-top: max(27px, env(safe-area-inset-top));
+  border-inline-end: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  transition: width $motion;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: $control-size;
+  margin-inline: var(--sidebar-padding);
+  transition: margin-inline $motion;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  color: inherit;
+  transition: opacity 160ms var(--ease-quiet);
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 2px;
+    border-radius: var(--border-radius-medium);
+  }
+}
+
+.toggle,
+.mobileToggle {
+  font-size: 24px;
+}
+
+.toggle {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  width: $control-size;
+  height: $control-size;
+  border-radius: var(--border-radius-large);
+  background-color: transparent;
+  color: var(--text-secondary-color);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--surface-hover-color);
+    color: var(--text-color);
+  }
+
+  .mark,
+  .panelIcon {
+    position: absolute;
+    transition:
+      opacity 180ms var(--ease-quiet),
+      transform 180ms var(--ease-quiet);
+  }
+
+  .mark {
+    width: 31px;
+    height: 31px;
+    fill: none;
+    color: var(--text-color);
+    opacity: 0;
+  }
+}
+
+.collapsed {
+  --sidebar-padding: 16px;
+
+  width: 81px;
+
+  .logo {
+    opacity: 0;
+  }
+
+  .mark {
+    opacity: 1;
+  }
+
+  .panelIcon {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .toggle:is(:hover, :focus-visible) {
+    .mark {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .panelIcon {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.mobileHeader {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--mobile-header-height);
+  padding-block-start: env(safe-area-inset-top);
+  padding-inline: 16px;
+}
+
+.mobileToggle {
+  width: var(--mobile-toggle-size);
+  height: var(--mobile-toggle-size);
+  background-color: transparent;
+  color: var(--text-color);
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+
+  // Keep a 44px touch target around the smaller visible control.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--surface-hover-color);
+    }
+  }
+
+  &:active {
+    background-color: var(--surface-hover-color);
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(#{$sidebar-width}, 100% - 32px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateX(-100%);
+
+  &,
+  &::backdrop {
+    transition:
+      transform $motion,
+      opacity $motion,
+      display 320ms allow-discrete,
+      overlay 320ms allow-discrete;
+  }
+
+  &::backdrop {
+    background: var(--backdrop-color);
+    opacity: 0;
+  }
+
+  &:not([open]),
+  &:not([open])::backdrop {
+    pointer-events: none;
+  }
+
+  &[open] {
+    transform: translateX(0);
+
+    &::backdrop {
+      opacity: 1;
+    }
+  }
+
+  .sidebar {
+    --sidebar-padding: 20px;
+    width: 100%;
+    padding-top: 0;
+    border-inline-end: 0;
+  }
+
+  .brand {
+    height: var(--mobile-header-height);
+    padding-block-start: env(safe-area-inset-top);
+    margin-inline-end: 16px;
+    justify-content: space-between;
+  }
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(-100%);
+
+    &::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+:global(html):has(.drawer[open]) {
+  overflow: hidden;
+}

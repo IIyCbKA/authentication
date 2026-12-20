@@ -1,0 +1,82 @@
+@use "@/shared/styles/breakpoints" as breakpoints;
+
+$top-fade: linear-gradient(
+  to top,
+  transparent,
+  rgb(0 0 0 / 4%) 9%,
+  rgb(0 0 0 / 10%) 17%,
+  rgb(0 0 0 / 23%) 29%,
+  rgb(0 0 0 / 43%) 46%,
+  rgb(0 0 0 / 73%) 74%,
+  black
+);
+
+.layout {
+  display: flex;
+  flex: 1;
+  position: relative;
+
+  @media (max-width: breakpoints.$sidebar) {
+    --mobile-toggle-size: 36px;
+    --mobile-header-padding: 8px;
+    --mobile-header-height: calc(
+      var(--mobile-toggle-size) + 2 * var(--mobile-header-padding) +
+        env(safe-area-inset-top)
+    );
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  isolation: isolate;
+
+  &::before {
+    --fade-height: calc(52.5px + env(safe-area-inset-top));
+
+    content: "";
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    pointer-events: none;
+    height: var(--fade-height);
+    // Only the mobile header reserves space above the page.
+    margin-block-end: calc(
+      var(--mobile-header-height, 0px) - var(--fade-height)
+    );
+    background-color: var(--background-color);
+    mask-image: $top-fade;
+
+    @media (max-width: breakpoints.$sidebar) {
+      --fade-start: calc(
+        var(--mobile-header-height) - var(--mobile-header-padding)
+      );
+      --fade-height: var(--mobile-header-height);
+
+      mask-image: linear-gradient(black var(--fade-start), transparent);
+
+      // Extend the fade below the header only as the page scrolls.
+      @supports (animation-timeline: scroll(root)) and
+        (animation-range: 0px 8px) {
+        --fade-height: calc(var(--mobile-header-height) + 24px);
+
+        mask-image: linear-gradient(
+          black var(--fade-start),
+          var(--mobile-header-height),
+          transparent
+        );
+        opacity: 0;
+        animation: reveal-fade linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--mobile-header-padding);
+      }
+    }
+  }
+}
+
+@keyframes reveal-fade {
+  to {
+    opacity: 1;
+  }
+}

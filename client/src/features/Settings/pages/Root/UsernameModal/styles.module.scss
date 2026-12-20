@@ -1,0 +1,34 @@
+@layer overrides {
+  .title {
+    font: var(--title-small);
+    margin: 0 24px 24px 0;
+  }
+
+  .submitButton {
+    &:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.modalContent {
+  gap: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: var(--text-semibold-small);
+  color: var(--text-secondary-color);
+}
+
+.note {
+  margin-top: 20px;
+  font: var(--text-regular-small);
+  line-height: 1.6;
+  color: var(--text-secondary-color);
+}

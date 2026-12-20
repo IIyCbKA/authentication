@@ -1,0 +1,14 @@
+@layer base {
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--surface-hover-color);
+    color: var(--text-color);
+    font: var(--text-semibold-medium);
+    font-weight: 650;
+  }
+}

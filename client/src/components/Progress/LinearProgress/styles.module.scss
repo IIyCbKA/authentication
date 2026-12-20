@@ -4,12 +4,12 @@
     height: 4px;
     width: 100%;
     overflow: hidden;
-    background-color: var(--main-color-20);
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
   }
 
   .progress {
     height: 100%;
-    background-color: var(--grey-color-50);
+    background-color: currentColor;
     transform-origin: left;
     transition: transform 0.15s linear;
   }

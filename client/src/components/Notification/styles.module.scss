@@ -9,9 +9,9 @@
     padding: 14px 10px 14px 14px;
     border-radius: var(--border-radius-large);
     overflow: hidden;
-    color: var(--background-color);
+    color: var(--on-action-color);
     width: 320px;
-    background-color: var(--text-color);
+    background-color: var(--action-color);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -94,11 +94,13 @@
     font-size: 16px;
     padding: 0;
     background-color: transparent;
-    color: var(--grey-color-50);
+    color: inherit;
+    opacity: 0.65;
 
     &:hover {
       background-color: transparent;
-      color: var(--background-color);
+      color: inherit;
+      opacity: 1;
     }
   }
 }

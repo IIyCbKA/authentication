@@ -64,6 +64,7 @@ export default function ConfirmEmail(): React.ReactElement {
           inputMode={"numeric"}
           value={code}
           onChange={onCodeChange}
+          aria-label={CODE_PLACEHOLDER}
           placeholder={CODE_PLACEHOLDER}
           error={Boolean(error)}
           helperText={error}

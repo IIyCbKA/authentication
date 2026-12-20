@@ -60,6 +60,7 @@ export default function ForgotPassword(): React.ReactElement {
           autoComplete={"email"}
           value={email}
           onChange={onEmailChange}
+          aria-label={EMAIL_PLACEHOLDER}
           placeholder={EMAIL_PLACEHOLDER}
           error={Boolean(error)}
           helperText={error}

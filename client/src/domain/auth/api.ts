@@ -125,6 +125,8 @@ export async function getCurrentAccount(): Promise<User> {
 }
 
 export async function deleteCurrentAccount(): Promise<void> {
+  if (mockAuth) return (await mockAuth).logout();
+
   await sendSessionRequest(apiClient, {
     method: "delete",
     url: ENDPOINT.CURRENT_ACCOUNT,

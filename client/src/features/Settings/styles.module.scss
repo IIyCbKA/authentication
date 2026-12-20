@@ -1,0 +1,33 @@
+@use "@/shared/styles/breakpoints" as breakpoints;
+
+.settingsContentWrap {
+  display: flex;
+  justify-content: center;
+  padding: 48px 32px 64px;
+
+  @media (max-width: breakpoints.$sidebar) {
+    padding: 0 20px 40px;
+  }
+}
+
+.settingsContent {
+  width: 100%;
+  max-width: 800px;
+}
+
+.pageHeading {
+  margin-bottom: 40px;
+}
+
+.title {
+  font: var(--text-giant);
+  letter-spacing: -0.03em;
+  color: var(--text-color);
+}
+
+.subtitle {
+  margin-top: 8px;
+  font: var(--text-regular-large);
+  line-height: 1.6;
+  color: var(--text-secondary-color);
+}

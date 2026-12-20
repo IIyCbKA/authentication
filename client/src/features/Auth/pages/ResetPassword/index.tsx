@@ -111,6 +111,7 @@ export default function ResetPassword(): React.ReactElement {
           ref={passwordRef}
           autoComplete={"new-password"}
           type={showPassword ? "text" : "password"}
+          aria-label={NEW_PASSWORD_INPUT_PLACEHOLDER}
           placeholder={NEW_PASSWORD_INPUT_PLACEHOLDER}
           name={"password"}
           value={password}
@@ -129,6 +130,7 @@ export default function ResetPassword(): React.ReactElement {
           ref={passwordConfirmationRef}
           autoComplete={"new-password"}
           type={showPasswordConfirmation ? "text" : "password"}
+          aria-label={CONFIRM_NEW_PASSWORD_INPUT_PLACEHOLDER}
           placeholder={CONFIRM_NEW_PASSWORD_INPUT_PLACEHOLDER}
           name={"passwordConfirmation"}
           value={passwordConfirmation}

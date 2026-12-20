@@ -74,14 +74,46 @@ function ModalInner(
     rootPointerDown?.(e);
   };
 
+  React.useLayoutEffect(() => {
+    if (!isOpen) return;
+
+    const previous = document.activeElement;
+    const root = document.getElementById("root");
+    const wasInert = root?.inert ?? false;
+    if (root) root.inert = true;
+
+    return () => {
+      if (root) root.inert = wasInert;
+      if (previous instanceof HTMLElement)
+        previous.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
   React.useEffect(() => {
     if (!isOpen) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+      if (e.defaultPrevented || e.isComposing) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
 
-      e.preventDefault();
-      onClose();
+      if (e.key !== "Tab" || !innerRef.current) return;
+
+      const items = innerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex="0"]',
+      );
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (
+        !innerRef.current.contains(document.activeElement) ||
+        document.activeElement === (e.shiftKey ? first : last)
+      ) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -108,7 +140,14 @@ function ModalInner(
         ref={innerRef}
         style={{ ...wrapStyle, ...styleAnimation }}
         className={clsx(styles.modalWrap, wrapClassName)}
-        onPointerDown={wrapPointerDown ?? onClose}
+        onPointerDown={
+          wrapPointerDown ??
+          ((event) => {
+            if (event.cancelable) event.preventDefault();
+            onClose();
+          })
+        }
+        inert={!isOpen}
         role="dialog"
         aria-modal="true"
         {...otherWrapProps}
