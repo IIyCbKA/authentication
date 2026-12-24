@@ -47,10 +47,18 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, getTheme);
 }
 
-export function applyTheme(theme: Theme, animate = false): void {
-  const root = document.documentElement;
-  root.toggleAttribute("data-theme-transition", animate);
-  root.dataset.theme = theme;
+export function applyTheme(theme: Theme): void {
+  document.documentElement.dataset.theme = theme;
+
+  for (const animation of document.getAnimations()) {
+    if (
+      animation instanceof CSSTransition &&
+      (animation.transitionProperty.endsWith("color") ||
+        animation.transitionProperty === "box-shadow")
+    ) {
+      animation.finish();
+    }
+  }
 }
 
 export function setTheme(theme: Theme): void {

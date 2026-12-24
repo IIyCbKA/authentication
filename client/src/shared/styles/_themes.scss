@@ -1,22 +1,6 @@
 @use "sass:list";
 @use "./colors" as colors;
 
-$transition-properties: ();
-
-@each $name, $variants in colors.$palette {
-  @property --#{$name} {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: list.nth($variants, 1);
-  }
-
-  $transition-properties: list.append(
-    $transition-properties,
-    --#{$name},
-    comma
-  );
-}
-
 @mixin theme($scheme) {
   $column: 1;
   @if $scheme == light {
@@ -37,12 +21,6 @@ $transition-properties: ();
 
     --common-bs: 0 2px 6px var(--shadow-color), 0 12px 32px var(--shadow-color);
 
-    &[data-theme-transition] {
-      transition-property: $transition-properties;
-      transition-duration: var(--duration-theme);
-      transition-timing-function: var(--ease-quiet);
-    }
-
     &[data-theme="dark"],
     &[data-theme="system"] {
       @include theme(dark);
@@ -59,11 +37,6 @@ $transition-properties: ();
     }
 
     @media (prefers-reduced-motion: reduce) {
-      &,
-      &[data-theme-transition] {
-        transition: none;
-      }
-
       *,
       *::before,
       *::after {

@@ -12,16 +12,17 @@ import { LoadingOverlay } from "@/components";
 
 export default function RootLayout(): React.ReactElement {
   const preference = useTheme();
-  const isAuthPage = useMatch(`${PATHS.AUTH}/*`) !== null;
-  const previous = React.useRef(preference);
+  const theme = useMatch(`${PATHS.AUTH}/*`) ? "dark" : preference;
 
   React.useLayoutEffect(() => {
-    applyTheme(
-      isAuthPage ? "dark" : preference,
-      !isAuthPage && previous.current !== preference,
-    );
-    previous.current = preference;
-  }, [isAuthPage, preference]);
+    const apply = () => applyTheme(theme);
+    apply();
+
+    if (theme !== "system") return;
+    const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+    systemTheme.addEventListener("change", apply);
+    return () => systemTheme.removeEventListener("change", apply);
+  }, [theme]);
 
   const nav = useNavigation();
   const pending = nav.state !== "idle";
